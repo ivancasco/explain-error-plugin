@@ -155,4 +155,36 @@ class ProviderTest {
 
         assertEquals("The provider is not properly configured.", result.getMessage());
     }
+
+    @Test
+    void testBedrockNullRegion() {
+        BaseAIProvider provider = new BedrockProvider(null, "test-model");
+        ExplanationException result = assertThrows(ExplanationException.class, () -> provider.explainError("Test error", null));
+
+        assertEquals("The provider is not properly configured.", result.getMessage());
+    }
+
+    @Test
+    void testBedrockEmptyRegion() {
+        BaseAIProvider provider = new BedrockProvider("", "test-model");
+        ExplanationException result = assertThrows(ExplanationException.class, () -> provider.explainError("Test error", null));
+
+        assertEquals("The provider is not properly configured.", result.getMessage());
+    }
+
+    @Test
+    void testBedrockNullModel() {
+        BaseAIProvider provider = new BedrockProvider("us-east-1", null);
+        ExplanationException result = assertThrows(ExplanationException.class, () -> provider.explainError("Test error", null));
+
+        assertEquals("The provider is not properly configured.", result.getMessage());
+    }
+
+    @Test
+    void testBedrockEmptyModel() {
+        BaseAIProvider provider = new BedrockProvider("us-east-1", "");
+        ExplanationException result = assertThrows(ExplanationException.class, () -> provider.explainError("Test error", null));
+
+        assertEquals("The provider is not properly configured.", result.getMessage());
+    }
 }
